@@ -1,0 +1,57 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Lista książek</h1>
+    <p class="text-muted mb-0">Poniżej znajduje się aktualna lista książek z API.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="#!/books/new">Dodaj książkę</a>
+    <button class="btn btn-primary" type="button" ng-click="vm.downloadJson()">Pobierz JSON</button>
+  </div>
+</div>
+
+<div class="alert alert-danger" ng-if="vm.error">{{ vm.error }}</div>
+
+<div class="card border-0" ng-if="!vm.loading">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Okładka</th>
+          <th>Tytuł</th>
+          <th>Autor</th>
+          <th>Rok</th>
+          <th>Język</th>
+          <th>Kraj</th>
+          <th>Strony</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="book in vm.books">
+          <td>
+            <img class="book-thumbnail"
+                 ng-src="{{ vm.getImageUrl(book) }}"
+                 ng-attr-alt="{{ book.title }}"
+                 onerror="this.onerror=null;this.src='assets/placeholder.svg';">
+          </td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.year }}</td>
+          <td>{{ book.language }}</td>
+          <td>{{ book.country }}</td>
+          <td>{{ book.pages }}</td>
+          <td><a ng-href="{{ book.link }}" target="_blank" rel="noopener">Otwórz</a></td>
+        </tr>
+        <tr ng-if="!vm.books.length">
+          <td colspan="8" class="text-center text-muted py-4">Brak danych.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="text-center" ng-if="vm.loading">
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Ładowanie...</span>
+  </div>
+</div>

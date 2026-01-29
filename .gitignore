@@ -1,0 +1,7 @@
+/backend/vendor/
+/backend/runtime/
+/backend/web/assets/
+/backend/storage/image/*
+!/backend/storage/image/.gitkeep
+.env
+.idea
